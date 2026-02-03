@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Number Quest</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system;
+      background: #020617;
+      color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .game {
+      width: 90%;
+      max-width: 360px;
+      background: #0f172a;
+      padding: 20px;
+      border-radius: 16px;
+      text-align: center;
+    }
+    input, button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 10px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: none;
+    }
+    button {
+      background: #2563eb;
+      color: white;
+    }
+    .msg {
+      margin-top: 15px;
+      min-height: 24px;
+      font-size: 18px;
+    }
+    .tries {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+<div class="game">
+  <h2>🎯 Number Quest</h2>
+  <p>Ghicește numărul (1–100)</p>
+  <input id="guess" type="number" placeholder="Numărul tău">
+  <button onclick="play()">Verifică</button>
+  <button onclick="reset()">Joc nou</button>
+  <div class="msg" id="msg"></div>
+  <div class="tries" id="tries"></div>
+</div>
+
+<script>
+  let secret = Math.floor(Math.random() * 100) + 1;
+  let attempts = 0;
+
+  function play() {
+    const g = Number(guess.value);
+    attempts++;
+
+    if (!g || g < 1 || g > 100) {
+      msg.textContent = "⛔ Număr invalid";
+      return;
+    }
+
+    if (g === secret) {
+      msg.textContent = "🎉 Corect!";
+    } else if (g < secret) {
+      msg.textContent = "⬆️ Prea mic";
+    } else {
+      msg.textContent = "⬇️ Prea mare";
+    }
+
+    tries.textContent = "Încercări: " + attempts;
+  }
+
+  function reset() {
+    secret = Math.floor(Math.random() * 100) + 1;
+    attempts = 0;
+    msg.textContent = "";
+    tries.textContent = "";
+    guess.value = "";
+  }
+</script>
+
+</body>
+</html>
